@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja - Gerenciamento de Produtos</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #30753c;
+    padding: 30px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: rgb(165, 170, 168);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+h2 { color: #333; }
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    color: rgb(5, 47, 15);
+    cursor: pointer;
+}
+
+.quadro {
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+.azul { background: #022242; }
+.verde { background: #168b45; }
+.vermelho { background: #d93636; }
+.roxo { background: #5ccd85; }
+</style>
+</head>
+
+<body>
+
+
+
+<h2>GERENCIAMENTO DE PRODUTOS</h2>
+<div class="container">
+
+    <h2>Selecionar Produto</h2>
+
+    <form method="POST" action="">
+
+        <label>Escolha um produto:</label>
+
+        <select name="produto_id" required>
+
+            <option value="">Selecione um produto</option>
+
+            <?php foreach ($produtos as $produto): ?>
+
+                <option value="<?= htmlspecialchars($produto['id']) ?>"
+                    <?= (isset($_POST['produto_id']) &&
+                    $_POST['produto_id'] == $produto['id'])
+                    ? 'selected' : '' ?>>
+
+                    <?= htmlspecialchars($produto['nome']) ?>
+
+                </option>
+
+            <?php endforeach; ?>
+
+        </select>
+
+        <button type="submit">Selecionar</button>
+
+    </form>
+
+    <php
+    if (isset($_POST['produto_id']) && $_POST['produto_id'] !== '') {
+
+        $id = filter_input(INPUT_POST, 'produto_id', FILTER_VALIDATE_INT);
+
+        if ($id !== false) {
+
+            $produtoSelecionado = null;
+
+            foreach ($produtos as $produto) {
+
+                if ($produto['id'] == $id) {
+
+                    $produtoSelecionado = $produto;
+
+                    break;
+
+                }
+
+            }
+
+            
+    ?>
+
+</div>
+
+
+</form>
+
+<!-- EDITAR PRODUTO -->
+
+<div class="quadro">
+
+<h3>Produto selecionado</h3>
+
+<form action="salvar.php" method="POST">
+
+<input type="hidden" name="id" value="">
+
+<label>Nome:</label>
+<input type="text" name="nome" required>
+
+<label>Preço:</label>
+<input type="number" name="preco" step="0.01" min="0" required>
+
+<label>Quantidade:</label>
+<input type="number" name="quantidade" min="0" required>
+
+<button class="verde" type="submit">
+    Salvar alterações
+</button>
+
+</form>
+
+<form action="excluir.php" method="POST">
+
+<input type="hidden" name="id" value="">
+
+<button class="vermelho" type="submit">
+    Excluir produto
+</button>
+
+</form>
+
+</div>
+
+<!-- CADASTRAR PRODUTO -->
+
+<div class="quadro">
+
+<h3>Cadastrar novo produto</h3>
+
+<form action="cadastrar.php" method="POST">
+
+<label>Nome do produto:</label>
+<input type="text" name="nome" required>
+
+<label>Preço:</label>
+<input type="number" name="preco" step="0.01" min="0" required>
+
+<label>Quantidade:</label>
+<input type="number" name="quantidade" min="0" required>
+
+<button class="roxo" type="submit">
+    Cadastrar produto
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>
