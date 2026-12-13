@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prévia estática do gerenciamento de produtos.">
+  <title>Gerenciamento de Produtos</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, sans-serif;
+      color: #17211b;
+      background: #f3f6f4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; }
+
+    header {
+      padding: 2rem 1.25rem;
+      color: white;
+      background: #24633b;
+    }
+
+    header > div, main {
+      width: min(100% - 2rem, 920px);
+      margin: 0 auto;
+    }
+
+    h1 { margin: 0 0 .5rem; }
+    header p { margin: 0; color: #e0eee4; }
+
+    main { padding: 1.5rem 0 3rem; }
+
+    .notice {
+      padding: 1rem;
+      border-left: 4px solid #b7791f;
+      border-radius: 4px;
+      background: #fff7e6;
+      line-height: 1.5;
+    }
+
+    section {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      border: 1px solid #dce5de;
+      border-radius: 10px;
+      background: white;
+      box-shadow: 0 2px 8px rgb(23 33 27 / 5%);
+    }
+
+    h2 { margin-top: 0; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: .8rem;
+      border-bottom: 1px solid #e5ebe6;
+    }
+
+    th { color: #425348; }
+    tbody tr:last-child td { border-bottom: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Gerenciamento de Produtos</h1>
+      <p>Projeto da Turma 34 — Curso de Programação</p>
+    </div>
+  </header>
+
+  <main>
+    <p class="notice">
+      Esta é uma prévia estática publicada no GitHub Pages. Os dados abaixo
+      são apenas exemplos; cadastro, edição e exclusão precisam do sistema
+      PHP e do banco de dados, que o Pages não executa.
+    </p>
+
+    <section aria-labelledby="products-heading">
+      <h2 id="products-heading">Produtos de exemplo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Produto</th>
+              <th scope="col">Preço</th>
+              <th scope="col">Quantidade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Caderno</td>
+              <td>R$ 18,90</td>
+              <td>24</td>
+            </tr>
+            <tr>
+              <td>Caneta</td>
+              <td>R$ 4,50</td>
+              <td>50</td>
+            </tr>
+            <tr>
+              <td>Mochila</td>
+              <td>R$ 129,90</td>
+              <td>8</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
